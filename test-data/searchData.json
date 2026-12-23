@@ -1,0 +1,10 @@
+
+{
+  "validSearch": {
+    "productName": "Blue Top"
+  },
+  "invalidSearch": {
+    "productName": "TestPilotProductXYZ987"
+  },
+  "expectedSearchHeading": "Searched Products"
+}
