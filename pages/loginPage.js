@@ -5,13 +5,13 @@ class LoginPage extends BasePage {
   constructor(page) {
     super(page);
 
-    this.loginHeading = page.getByText('h2:has-text("Login to your account")', {
+    this.loginHeading = page.locator('h2:has-text("Login to your account")', {
       exact: true
     });
 
-    this.emailInput = page.locator('[name="email"]');
+    this.emailInput = page.locator('[action="/login"] [name="email"]');
 
-    this.passwordInput = page.locator('[name="password"]');
+    this.passwordInput = page.locator('[action="/login"] [name="password"]');
 
     this.loginButton = page.locator('button:has-text("Login")');
 

@@ -1,0 +1,8 @@
+
+{
+  "invalidUser": {
+    "email": "invalid-user@TestPilot.com",
+    "password": "InvalidPassword123"
+  },
+  "expectedLoginError": "Your email or password is incorrect!"
+}
