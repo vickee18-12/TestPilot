@@ -22,9 +22,9 @@ module.exports = defineConfig({
   ],
 
   use: {
-    baseURL: process.env.BASE_URL || 'https://example.com',
+    baseURL: process.env.BASE_URL || 'https://automationexercise.com',
 
-    headless: true,
+    headless: false,
 
     screenshot: 'only-on-failure',
 
