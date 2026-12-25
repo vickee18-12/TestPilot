@@ -2,6 +2,8 @@
 const { defineConfig } = require('@playwright/test');
 require('dotenv').config();
 
+const testConfig = require('./config/testConfig');
+
 module.exports = defineConfig({
   testDir: './tests',
 
@@ -18,13 +20,22 @@ module.exports = defineConfig({
     ['html', {
       outputFolder: 'reports/html',
       open: 'never'
+    }],
+    ['json', {
+      outputFile: 'reports/json/report.json'
     }]
   ],
 
-  use: {
-    baseURL: process.env.BASE_URL || 'https://automationexercise.com',
+  timeout: testConfig.timeout,
 
-    headless: false,
+  expect: {
+    timeout: testConfig.expectTimeout
+  },
+
+  use: {
+    baseURL: testConfig.baseURL,
+
+    headless: true,
 
     screenshot: 'only-on-failure',
 

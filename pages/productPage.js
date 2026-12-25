@@ -12,6 +12,10 @@ class ProductsPage extends BasePage {
       exact: true
     });
 
+    this.productNames = page.locator(
+      '.features_items .productinfo p'
+    );
+
     this.searchedProductsHeading = page.getByRole('heading', {
       name: 'Searched Products',
       exact: true
