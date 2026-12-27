@@ -1,3 +1,4 @@
+
 const environments = require('./environments.js');
 
 const environmentName = process.env.TEST_ENV || 'local';
@@ -11,9 +12,9 @@ if (!activeEnvironment) {
 const testConfig = {
   baseURL: activeEnvironment.baseURL,
 
-  timeout: 30000,
+  timeout: Number(process.env.TEST_TIMEOUT) || 30000,
 
-  expectTimeout: 5000
+  expectTimeout: Number(process.env.EXPECT_TIMEOUT) || 5000
 };
 
 module.exports = testConfig;
