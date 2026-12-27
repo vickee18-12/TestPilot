@@ -1,12 +1,22 @@
+const logger = require('../utils/logger');
 
 class BasePage {
   constructor(page) {
     this.page = page;
   }
 
+
   async navigate(path = '/') {
-    await this.page.goto(path);
+    logger.info(`Navigating to: ${path}`);
+
+    try {
+      await this.page.goto(path);
+    } catch (error) {
+      logger.error(`Navigation failed: ${path}`, error.message);
+      throw error;
+    }
   }
+
 
   async click(locator) {
     await locator.click();
