@@ -17,13 +17,9 @@ module.exports = defineConfig({
 
   reporter: [
     ['list'],
-    ['html', {
-      outputFolder: 'reports/html',
-      open: 'never'
-    }],
-    ['json', {
-      outputFile: 'reports/json/report.json'
-    }]
+    ['html', { outputFolder: 'reports/html', open: 'never' }],
+    ['json', { outputFile: 'reports/json/report.json' }],
+    ['junit', { outputFile: 'reports/junit/results.xml' }]
   ],
 
   timeout: testConfig.timeout,
