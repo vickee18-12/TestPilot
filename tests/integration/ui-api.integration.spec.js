@@ -1,7 +1,7 @@
 
 const { test, expect } = require('../../fixtures/baseFixture');
 
-test.describe('TestForge - UI and API Integration', () => {
+test.describe('TestPilot - UI and API Integration', () => {
 
   test('TC_INT_001 - Verify API search product is displayed in UI',
     async ({ userService, productsPage }) => {

@@ -4,6 +4,12 @@ require('dotenv').config();
 
 const testConfig = require('./config/testConfig');
 
+const workers = Number(process.env.WORKERS || 1);
+
+if (!Number.isInteger(workers) || workers < 1) {
+  throw new Error(`Invalid WORKERS value: ${process.env.WORKERS}`);
+}
+
 module.exports = defineConfig({
   testDir: './tests',
 
@@ -13,7 +19,7 @@ module.exports = defineConfig({
 
   retries: process.env.CI ? 2 : 0,
 
-  workers: process.env.CI ? 2 : undefined,
+  workers: workers,
 
   reporter: [
     ['list'],

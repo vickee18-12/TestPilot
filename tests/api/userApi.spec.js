@@ -1,6 +1,6 @@
 const { test, expect } = require('../../fixtures/baseFixture');
 
-test.describe('TestForge - Product API Tests', () => {
+test.describe('TestPilot - Product API Tests', () => {
 
   test('TC_API_001 - Verify all products API', async ({ userService }) => {
 

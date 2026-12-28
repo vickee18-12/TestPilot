@@ -31,9 +31,6 @@ class LoginPage extends BasePage {
     return await this.isVisible(this.loginHeading);
   }
 
-  async getLoginError() {
-    return await this.getText(this.loginError);
-  }
 }
 
 module.exports = LoginPage;
